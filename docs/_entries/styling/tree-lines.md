@@ -12,3 +12,12 @@ Set `--jqtree-line-color` to `transparent` to hide the lines:
     --jqtree-line-color: transparent;
 }
 {% endhighlight %}
+
+The default color `#d5dbe1` is meant for a white or light background. On a darker background the lines can be hard to see: set `--jqtree-line-color` to a color that is a bit darker than the background:
+
+{% highlight css %}
+#tree1 {
+    background-color: #ccc;
+    --jqtree-line-color: #aaa;
+}
+{% endhighlight %}
