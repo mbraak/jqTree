@@ -12,7 +12,9 @@ name: changelog
 - The default `closedIcon` and `openedIcon` are svg triangles instead of the characters &#x25ba; and &#x25bc;.
 - The `li` of a node is the treeitem and gets the focus, instead of the title.
 - The methods `openNode`, `closeNode` and `toggle` update the DOM a moment after they return, also without animation. `node.is_open` changes immediately. Use the `onFinished` callback of `openNode`, or the `tree.open` and `tree.close` events, to run code after the DOM is updated.
-- Add the options `multiSelect`, `ariaLabel` and `ariaLabelledBy`, and the event `tree.activate`.
+- Add the option `multiSelect`. It lets the user select multiple nodes: a click adds a node to the selection or removes it, and **Space** does the same for the focused node.
+- Add the event `tree.activate`. It is triggered when the user presses **Enter** on the selected or focused node. Use it for what clicking a link would do, like opening the edit page of the node.
+- Add the options `ariaLabel` and `ariaLabelledBy`. They give the tree an accessible name that screen readers announce: `ariaLabel` sets the name as text, `ariaLabelledBy` takes the id of an element on the page, like a heading.
 - Add `onCanMoveTo` to the type definition, and fix the type of `onLoadFailed`.
 - The type definition of `setOption` only accepts the options that can be changed after the tree is created. The other options throw an error.
 
