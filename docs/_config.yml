@@ -114,6 +114,9 @@ collections:
             - node/getprevioussibling.md
             - node/getpreviousvisiblenode.md
             - node/parent.md
+            - styling/index.md
+            - styling/colors.md
+            - styling/tree-lines.md
     examples:
         output: true
 

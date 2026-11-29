@@ -1,3 +1,21 @@
+/*
+  Colors. Override them on :root or on an element around the tree, for example
+  for a dark theme. :where keeps the specificity at 0, so any rule wins.
+  --jqtree-selected-color defaults to --jqtree-title-color.
+  Set --jqtree-line-color to transparent to hide the tree lines.
+*/
+:where(:root) {
+    --jqtree-title-color: #1c4257;
+    --jqtree-toggler-color: #333;
+    --jqtree-toggler-hover-color: #000;
+    --jqtree-selected-background: linear-gradient(#bee0f5, #89afca);
+    --jqtree-selected-text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+    --jqtree-drop-hint-color: #00f;
+    --jqtree-dragging-color: #fff;
+    --jqtree-dragging-background: #000;
+    --jqtree-line-color: #d5dbe1;
+}
+
 ul.jqtree-tree {
     list-style: none outside;
     margin-left: 0;
@@ -5,40 +23,39 @@ ul.jqtree-tree {
     padding: 0;
 }
 
-    ul.jqtree-tree.jqtree-dnd {
+ul.jqtree-tree.jqtree-dnd {
         touch-action: none;
     }
 
-    ul.jqtree-tree ul.jqtree_common {
+ul.jqtree-tree ul.jqtree_common {
         list-style: none outside;
         /* The line down from the toggler of the folder. The toggler is 1em
            wide, so the margin of 0.5em puts the line under its center. The
-           padding and the 1px line keep the indentation at 12px. Set --jqtree-line-color to
-           transparent to hide the lines. */
+           padding and the 1px line keep the indentation at 12px. */
         margin-left: 0.5em;
         margin-right: 0;
         margin-bottom: 0;
         padding: 0 0 0 max(0px, 11px - 0.5em);
         display: block;
-        border-left: 1px solid var(--jqtree-line-color, #d5dbe1);
+        border-left: 1px solid var(--jqtree-line-color);
     }
 
-    /* No line when the toggler is to the right of the title */
+/* No line when the toggler is to the right of the title */
 
-    ul.jqtree-tree li:has(> .jqtree-element > .jqtree-toggler-right) > ul.jqtree_common {
+ul.jqtree-tree li:has(> .jqtree-element > .jqtree-toggler-right) > ul.jqtree_common {
         border-left: none;
     }
 
-    ul.jqtree-tree li.jqtree-closed > ul.jqtree_common {
+ul.jqtree-tree li.jqtree-closed > ul.jqtree_common {
         display: none;
     }
 
-    ul.jqtree-tree li.jqtree_common {
+ul.jqtree-tree li.jqtree_common {
         clear: both;
         list-style-type: none;
     }
 
-    ul.jqtree-tree .jqtree-toggler {
+ul.jqtree-tree .jqtree-toggler {
         /* The default icon is an svg of 0.8em. The toggler is 1em wide, so
            with its margin of 0.5em the title of a folder lines up with the
            title of a child node, which has a margin of 1.5em. */
@@ -47,7 +64,7 @@ ul.jqtree-tree {
         justify-content: center;
         min-width: 1em;
         border-bottom: none;
-        color: #333;
+        color: var(--jqtree-toggler-color);
         text-decoration: none;
         vertical-align: middle;
         /* The line under the toggler is 1px wide, so its center is half a
@@ -57,80 +74,80 @@ ul.jqtree-tree {
         translate: 0.5px;
     }
 
-    ul.jqtree-tree .jqtree-toggler:hover {
-            color: #000;
+ul.jqtree-tree .jqtree-toggler:hover {
+            color: var(--jqtree-toggler-hover-color);
             text-decoration: none;
         }
 
-    ul.jqtree-tree .jqtree-toggler.jqtree-closed {
+ul.jqtree-tree .jqtree-toggler.jqtree-closed {
             background-position: 0 0;
         }
 
-    ul.jqtree-tree .jqtree-toggler.jqtree-toggler-left {
+ul.jqtree-tree .jqtree-toggler.jqtree-toggler-left {
             margin-right: 0.5em;
         }
 
-    ul.jqtree-tree .jqtree-toggler.jqtree-toggler-right {
+ul.jqtree-tree .jqtree-toggler.jqtree-toggler-right {
             margin-left: 0.5em;
         }
 
-    ul.jqtree-tree .jqtree-element {
+ul.jqtree-tree .jqtree-element {
         cursor: pointer;
         position: relative;
         display: flex;
     }
 
-    ul.jqtree-tree .jqtree-element:has(.jqtree-title-button-right) {
+ul.jqtree-tree .jqtree-element:has(.jqtree-title-button-right) {
             display: block;
         }
 
-    ul.jqtree-tree .jqtree-title {
-        color: #1c4257;
+ul.jqtree-tree .jqtree-title {
+        color: var(--jqtree-title-color);
         vertical-align: middle;
     }
 
-    /* The li is the treeitem, so it gets the focus. Show the focus ring around
+/* The li is the treeitem, so it gets the focus. Show the focus ring around
        the title, not around the li with all its children. */
 
-    ul.jqtree-tree li.jqtree_common:focus {
+ul.jqtree-tree li.jqtree_common:focus {
         outline: none;
     }
 
-    ul.jqtree-tree li.jqtree_common:focus-visible > .jqtree-element .jqtree-title {
+ul.jqtree-tree li.jqtree_common:focus-visible > .jqtree-element .jqtree-title {
         /* Same as the default focus ring of the browser. Browsers without
            -webkit-focus-ring-color ignore the second line. */
         outline: auto;
         outline-color: -webkit-focus-ring-color;
     }
 
-    ul.jqtree-tree .jqtree-title-button-left {
+ul.jqtree-tree .jqtree-title-button-left {
         margin-left: 1.5em;
     }
 
-    ul.jqtree-tree .jqtree-title-button-left.jqtree-title-folder {
+ul.jqtree-tree .jqtree-title-button-left.jqtree-title-folder {
             margin-left: 0;
         }
 
-    ul.jqtree-tree li.jqtree-folder {
+ul.jqtree-tree li.jqtree-folder {
         margin-bottom: 4px;
     }
 
-    ul.jqtree-tree li.jqtree-folder.jqtree-closed {
+ul.jqtree-tree li.jqtree-folder.jqtree-closed {
             margin-bottom: 1px;
         }
 
-    ul.jqtree-tree li.jqtree-ghost {
+ul.jqtree-tree li.jqtree-ghost {
         position: relative;
         z-index: 10;
         margin-right: 10px;
     }
 
-    ul.jqtree-tree li.jqtree-ghost span {
+ul.jqtree-tree li.jqtree-ghost span {
             display: block;
         }
 
-    ul.jqtree-tree li.jqtree-ghost span.jqtree-circle {
-            border: solid 2px #0000ff;
+ul.jqtree-tree li.jqtree-ghost span.jqtree-circle {
+            border: solid 2px var(--jqtree-drop-hint-color);
             border-radius: 100px;
             height: 8px;
             width: 8px;
@@ -140,8 +157,8 @@ ul.jqtree-tree {
             box-sizing: border-box;
         }
 
-    ul.jqtree-tree li.jqtree-ghost span.jqtree-line {
-            background-color: #0000ff;
+ul.jqtree-tree li.jqtree-ghost span.jqtree-line {
+            background-color: var(--jqtree-drop-hint-color);
             height: 2px;
             padding: 0;
             position: absolute;
@@ -150,30 +167,33 @@ ul.jqtree-tree {
             width: 100%;
         }
 
-    ul.jqtree-tree li.jqtree-ghost.jqtree-inside {
+ul.jqtree-tree li.jqtree-ghost.jqtree-inside {
             margin-left: 48px;
         }
 
-    ul.jqtree-tree span.jqtree-border {
+ul.jqtree-tree span.jqtree-border {
         position: absolute;
         display: block;
         left: -2px;
         top: 0;
-        border: solid 2px #0000ff;
+        border: solid 2px var(--jqtree-drop-hint-color);
         border-radius: 6px;
         margin: 0;
         box-sizing: content-box;
     }
 
-    ul.jqtree-tree li.jqtree-selected > .jqtree-element,
+ul.jqtree-tree li.jqtree-selected > .jqtree-element,
     ul.jqtree-tree li.jqtree-selected > .jqtree-element:hover {
-        background-color: #97bdd6;
-        background: linear-gradient(#bee0f5, #89afca);
-        text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+        background: var(--jqtree-selected-background);
+        text-shadow: var(--jqtree-selected-text-shadow);
     }
 
-    ul.jqtree-tree .jqtree-moving > .jqtree-element .jqtree-title {
-        outline: dashed 1px #0000ff;
+ul.jqtree-tree li.jqtree-selected > .jqtree-element .jqtree-title {
+        color: var(--jqtree-selected-color, var(--jqtree-title-color));
+    }
+
+ul.jqtree-tree .jqtree-moving > .jqtree-element .jqtree-title {
+        outline: dashed 1px var(--jqtree-drop-hint-color);
     }
 
 ul.jqtree-tree.jqtree-rtl {
@@ -185,7 +205,7 @@ ul.jqtree-tree.jqtree-rtl ul.jqtree_common {
         margin-right: 0.5em;
         padding: 0 max(0px, 11px - 0.5em) 0 0;
         border-left: none;
-        border-right: 1px solid var(--jqtree-line-color, #d5dbe1);
+        border-right: 1px solid var(--jqtree-line-color);
     }
 
 ul.jqtree-tree.jqtree-rtl li:has(> .jqtree-element > .jqtree-toggler-right) > ul.jqtree_common {
@@ -230,8 +250,8 @@ ul.jqtree-tree.jqtree-rtl span.jqtree-border {
     }
 
 span.jqtree-dragging {
-    color: #fff;
-    background: #000;
+    color: var(--jqtree-dragging-color);
+    background: var(--jqtree-dragging-background);
     opacity: 0.6;
     cursor: pointer;
     padding: 2px 8px;
