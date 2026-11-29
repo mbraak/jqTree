@@ -16,6 +16,18 @@
     --jqtree-line-color: #d5dbe1;
 }
 
+/*
+  The width of the toggler. The indentation and the tree lines follow it, so
+  the line stays under the center of the toggler. 1.5em is 24px at a 16px
+  font: above that the toggler grows with the font, so the space around the
+  0.8em icon, which separates it from the title, grows along. Set it to the
+  width of a custom icon that is wider. It is resolved where it is used, so em
+  is the font size of the tree.
+*/
+:where(:root) {
+    --jqtree-toggler-size: max(24px, 1.5em);
+}
+
 ul.jqtree-tree {
     list-style: none outside;
     margin-left: 0;
@@ -29,14 +41,13 @@ ul.jqtree-tree.jqtree-dnd {
 
 ul.jqtree-tree ul.jqtree_common {
         list-style: none outside;
-        /* The line down from the toggler of the folder. The toggler is 1em
-           wide, so the margin of 0.5em puts the line under its center. The
-           padding and the 1px line keep the indentation at 12px. */
-        margin-left: 0.5em;
+        margin-left: calc(var(--jqtree-toggler-size) / 2);
         margin-right: 0;
         margin-bottom: 0;
-        padding: 0 0 0 max(0px, 11px - 0.5em);
+        padding: 0;
         display: block;
+        /* The line down from the toggler of the folder: the indent is half the
+           width of the toggler, so the line is under its center. */
         border-left: 1px solid var(--jqtree-line-color);
     }
 
@@ -55,14 +66,17 @@ ul.jqtree-tree li.jqtree_common {
         list-style-type: none;
     }
 
+/* The toggler and the row are at least 24px: the WCAG minimum for
+       something you click. The space around the icon separates the toggler
+       from the title, so it has no margin. */
+
 ul.jqtree-tree .jqtree-toggler {
-        /* The default icon is an svg of 0.8em. The toggler is 1em wide, so
-           with its margin of 0.5em the title of a folder lines up with the
-           title of a child node, which has a margin of 1.5em. */
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        min-width: 1em;
+        box-sizing: border-box;
+        min-width: var(--jqtree-toggler-size);
+        min-height: 24px;
         border-bottom: none;
         color: var(--jqtree-toggler-color);
         text-decoration: none;
@@ -83,18 +97,12 @@ ul.jqtree-tree .jqtree-toggler.jqtree-closed {
             background-position: 0 0;
         }
 
-ul.jqtree-tree .jqtree-toggler.jqtree-toggler-left {
-            margin-right: 0.5em;
-        }
-
-ul.jqtree-tree .jqtree-toggler.jqtree-toggler-right {
-            margin-left: 0.5em;
-        }
-
 ul.jqtree-tree .jqtree-element {
         cursor: pointer;
         position: relative;
         display: flex;
+        align-items: center;
+        min-height: 24px;
     }
 
 ul.jqtree-tree .jqtree-element:has(.jqtree-title-button-right) {
@@ -120,8 +128,10 @@ ul.jqtree-tree li.jqtree_common:focus-visible > .jqtree-element .jqtree-title {
         outline-color: -webkit-focus-ring-color;
     }
 
+/* Line up with the titles of folders, after the toggler */
+
 ul.jqtree-tree .jqtree-title-button-left {
-        margin-left: 1.5em;
+        margin-left: var(--jqtree-toggler-size);
     }
 
 ul.jqtree-tree .jqtree-title-button-left.jqtree-title-folder {
@@ -202,8 +212,7 @@ ul.jqtree-tree.jqtree-rtl {
 
 ul.jqtree-tree.jqtree-rtl ul.jqtree_common {
         margin-left: 0;
-        margin-right: 0.5em;
-        padding: 0 max(0px, 11px - 0.5em) 0 0;
+        margin-right: calc(var(--jqtree-toggler-size) / 2);
         border-left: none;
         border-right: 1px solid var(--jqtree-line-color);
     }
@@ -213,14 +222,12 @@ ul.jqtree-tree.jqtree-rtl li:has(> .jqtree-element > .jqtree-toggler-right) > ul
     }
 
 ul.jqtree-tree.jqtree-rtl .jqtree-toggler {
-        margin-left: 0.5em;
-        margin-right: 0;
         translate: -0.5px;
     }
 
 ul.jqtree-tree.jqtree-rtl .jqtree-title {
         margin-left: 0;
-        margin-right: 1.5em;
+        margin-right: var(--jqtree-toggler-size);
     }
 
 ul.jqtree-tree.jqtree-rtl .jqtree-title.jqtree-title-folder {

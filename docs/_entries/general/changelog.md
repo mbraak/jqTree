@@ -10,6 +10,7 @@ name: changelog
 - The toggler is a `span` instead of an `a`. Update CSS that selects `a.jqtree-toggler`. The toggler is also moved half a pixel with `translate`, to center it above the tree line. CSS that sets `translate` or `transform` on `.jqtree-toggler` may need to take this into account.
 - The options `closedIcon` and `openedIcon` render a string as html instead of as text. Escape a string that contains untrusted input.
 - The children of a closed folder are rendered when the folder is opened, instead of when the tree is rendered. `onCreateLi` is called for a node when it is rendered.
+- The rows and the toggler are at least 24px high, and the toggler is at least 24px wide: the Web Content Accessibility Guidelines 2.5.8 minimum for click targets. This makes the tree taller. The toggler no longer has a margin: the space around its icon separates it from the title. The width of the toggler, the indentation and the tree lines follow the `--jqtree-toggler-size` custom property. See [Size](#styling-size).
 
 ##### API changes
 
