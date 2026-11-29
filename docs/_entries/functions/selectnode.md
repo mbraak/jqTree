@@ -11,7 +11,7 @@ name: functions-selectnode
 
 Select this node.
 
-You can deselect the current node by calling **selectNode(null)**.
+You can deselect all selected nodes by calling **selectNode(null)**.
 
 {% highlight js %}
 // create tree

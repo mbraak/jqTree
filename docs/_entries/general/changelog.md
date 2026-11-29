@@ -15,6 +15,7 @@ name: changelog
 
 - The methods `openNode`, `closeNode` and `toggle` update the DOM a moment after they return, also without animation. `node.is_open` changes immediately. Use the `onFinished` callback of `openNode`, or the `tree.open` and `tree.close` events, to run code after the DOM is updated.
 - The type definition of `setOption` only accepts the options that can be changed after the tree is created. The other options throw an error.
+- `selectNode(null)` deselects all selected nodes. Before, it deselected only the first one when several nodes were selected.
 
 ##### New features
 

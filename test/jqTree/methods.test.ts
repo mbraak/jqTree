@@ -1430,6 +1430,23 @@ describe("methods", () => {
             expect($tree.tree("getSelectedNode")).toBeFalse();
         });
 
+        it("deselects all selected nodes with a null parameter", () => {
+            const $tree = $("#tree1");
+            $tree.tree({
+                data: exampleData,
+                selectable: true,
+            });
+
+            const node1 = $tree.tree("getNodeByNameMustExist", "node1");
+            const node2 = $tree.tree("getNodeByNameMustExist", "node2");
+            $tree.tree("addToSelection", node1);
+            $tree.tree("addToSelection", node2);
+
+            $tree.tree("selectNode", null);
+
+            expect($tree.tree("getSelectedNodes")).toBeEmpty();
+        });
+
         it("opens the parent node when it's closed", () => {
             const $tree = $("#tree1");
             $tree.tree({
