@@ -7,8 +7,7 @@ name: changelog
 
 ##### Changes that may break existing code
 
-- The default `closedIcon` and `openedIcon` are svg triangles instead of the characters &#x25ba; and &#x25bc;.
-- The toggler is a `span` instead of an `a`. Update CSS that selects `a.jqtree-toggler`.
+- The toggler is a `span` instead of an `a`. Update CSS that selects `a.jqtree-toggler`. The toggler is also moved half a pixel with `translate`, to center it above the tree line. CSS that sets `translate` or `transform` on `.jqtree-toggler` may need to take this into account.
 - The options `closedIcon` and `openedIcon` render a string as html instead of as text. Escape a string that contains untrusted input.
 - The children of a closed folder are rendered when the folder is opened, instead of when the tree is rendered. `onCreateLi` is called for a node when it is rendered.
 
@@ -21,8 +20,6 @@ name: changelog
 
 - Add the option `multiSelect`. It lets the user select multiple nodes: a click adds a node to the selection or removes it, and **Space** does the same for the focused node.
 - Add the event `tree.activate`. It is triggered when the user presses **Enter** on the selected or focused node. Use it for what clicking a link would do, like opening the edit page of the node.
-- Show vertical lines from a folder to its children. Set `--jqtree-line-color` to `transparent` to hide them.
-- The colors in `jqtree.css` are CSS custom properties, such as `--jqtree-title-color`, so you can change them or add a dark theme.
 
 ##### Improvements
 
@@ -39,6 +36,12 @@ name: changelog
 - The keys **Home** and **End** select the first and the last visible node.
 - The focus stays on the focused node when the tree is rendered again, for example by `loadData`, `updateNode` or a drop.
 - When the user prefers reduced motion, folders open and close without animation, unless `animationSpeed` is set.
+
+##### Styling
+
+- Show vertical lines from a folder to its children. Set `--jqtree-line-color` to `transparent` to hide them. See [Tree lines](#styling-tree-lines).
+- The colors in `jqtree.css` are CSS custom properties, such as `--jqtree-title-color`, so you can change them or add a dark theme. See [Colors](#styling-colors).
+- The default `closedIcon` and `openedIcon` are svg triangles instead of the characters &#x25ba; and &#x25bc;.
 
 ##### Bug fixes
 
