@@ -4,3 +4,5 @@ allowBuilds:
 onlyBuiltDependencies:
   - '@parcel/watcher'
   - '@tailwindcss/oxide'
+overrides:
+  "@tailwindcss/typography>postcss-selector-parser": ^6.1.5
