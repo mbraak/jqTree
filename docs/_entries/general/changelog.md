@@ -18,8 +18,8 @@ name: changelog
 
 ##### New features
 
-- Add the option `multiSelect`. It lets the user select multiple nodes: a click adds a node to the selection or removes it, and **Space** does the same for the focused node.
-- Add the event `tree.activate`. It is triggered when the user presses **Enter** on the selected or focused node. Use it for what clicking a link would do, like opening the edit page of the node.
+- Add the option [multiSelect](#options-multiselect). It lets the user select multiple nodes: a click adds a node to the selection or removes it, and **Space** does the same for the focused node.
+- Add the event [tree.activate](#event-tree-activate). It is triggered when the user presses **Enter** on the selected or focused node. Use it for what clicking a link would do, like opening the edit page of the node.
 
 ##### Improvements
 
@@ -31,7 +31,7 @@ name: changelog
 ##### Accessibility
 
 - The `li` of a node is the treeitem and gets the focus, instead of the title.
-- Add the options `ariaLabel` and `ariaLabelledBy`. They give the tree an accessible name that screen readers announce: `ariaLabel` sets the name as text, `ariaLabelledBy` takes the id of an element on the page, like a heading.
+- Add the options [ariaLabel](#options-arialabel) and [ariaLabelledBy](#options-arialabelledby). They give the tree an accessible name that screen readers announce: `ariaLabel` sets the name as text, `ariaLabelledBy` takes the id of an element on the page, like a heading.
 - Improve screen reader support. The tree can be reached with the tab key when no node is selected, the toggler is hidden from screen readers, and a folder has `aria-busy` while its children load.
 - The keys **Home** and **End** select the first and the last visible node.
 - The focus stays on the focused node when the tree is rendered again, for example by `loadData`, `updateNode` or a drop.
