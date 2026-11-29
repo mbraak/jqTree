@@ -5,18 +5,46 @@ name: changelog
 
 #### Development
 
-- The options `closedIcon` and `openedIcon` render a string as html instead of as text.
-- Make rendering faster by using templates.
-- The children of a closed folder are rendered when the folder is opened, instead of when the tree is rendered.
-- The method `setState` saves the state to storage when `saveState` is enabled.
+##### Changes that may break existing code
+
 - The default `closedIcon` and `openedIcon` are svg triangles instead of the characters &#x25ba; and &#x25bc;.
-- The `li` of a node is the treeitem and gets the focus, instead of the title.
+- The toggler is a `span` instead of an `a`. Update CSS that selects `a.jqtree-toggler`.
+- The options `closedIcon` and `openedIcon` render a string as html instead of as text. Escape a string that contains untrusted input.
+- The children of a closed folder are rendered when the folder is opened, instead of when the tree is rendered. `onCreateLi` is called for a node when it is rendered.
+
+##### API changes
+
 - The methods `openNode`, `closeNode` and `toggle` update the DOM a moment after they return, also without animation. `node.is_open` changes immediately. Use the `onFinished` callback of `openNode`, or the `tree.open` and `tree.close` events, to run code after the DOM is updated.
+- The type definition of `setOption` only accepts the options that can be changed after the tree is created. The other options throw an error.
+
+##### New features
+
 - Add the option `multiSelect`. It lets the user select multiple nodes: a click adds a node to the selection or removes it, and **Space** does the same for the focused node.
 - Add the event `tree.activate`. It is triggered when the user presses **Enter** on the selected or focused node. Use it for what clicking a link would do, like opening the edit page of the node.
-- Add the options `ariaLabel` and `ariaLabelledBy`. They give the tree an accessible name that screen readers announce: `ariaLabel` sets the name as text, `ariaLabelledBy` takes the id of an element on the page, like a heading.
+
+##### Improvements
+
+- Make rendering faster by using templates.
+- The method `setState` saves the state to storage when `saveState` is enabled.
 - Add `onCanMoveTo` to the type definition, and fix the type of `onLoadFailed`.
-- The type definition of `setOption` only accepts the options that can be changed after the tree is created. The other options throw an error.
+- The requests for `dataUrl` send an `Accept: application/json` header instead of `Content-Type: application/json`, so a request to another origin no longer needs a preflight request.
+
+##### Accessibility
+
+- The `li` of a node is the treeitem and gets the focus, instead of the title.
+- Add the options `ariaLabel` and `ariaLabelledBy`. They give the tree an accessible name that screen readers announce: `ariaLabel` sets the name as text, `ariaLabelledBy` takes the id of an element on the page, like a heading.
+- Improve screen reader support. The tree can be reached with the tab key when no node is selected, the toggler is hidden from screen readers, and a folder has `aria-busy` while its children load.
+- The keys **Home** and **End** select the first and the last visible node.
+- The focus stays on the focused node when the tree is rendered again, for example by `loadData`, `updateNode` or a drop.
+- When the user prefers reduced motion, folders open and close without animation, unless `animationSpeed` is set.
+
+##### Bug fixes
+
+- A relative `dataUrl`, such as `api/nodes.json`, is resolved against the page instead of the root of the site.
+- When loading the children of a folder fails, the tree no longer requests them again and again. Opening the folder again retries.
+- `openNode` on an empty folder also opens its closed parents.
+- When several nodes are selected and a click or `selectNode` selects one node, `tree.deselect` is triggered for the nodes that lose the selection.
+- Changing `dragAndDrop`, `slide`, `keyboardSupport` or `tabIndex` with `setOption` takes full effect.
 
 #### 2.0.2 (september 14 2026)
 
