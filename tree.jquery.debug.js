@@ -4728,10 +4728,6 @@ var jqtree = (function (exports) {
       this._treeElement.refresh();
       return this._element;
     }
-    refreshHitAreas() {
-      this._treeElement.refreshHitAreas();
-      return this._element;
-    }
     reload(onFinished) {
       this._treeElement.loadDataFromUrl(undefined, undefined).then(() => {
         if (onFinished) {

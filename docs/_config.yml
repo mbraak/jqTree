@@ -77,7 +77,6 @@ collections:
             - functions/opennode.md
             - functions/prependnode.md
             - functions/refresh.md
-            - functions/refreshhitareas.md
             - functions/reload.md
             - functions/removenode.md
             - functions/selectnode.md

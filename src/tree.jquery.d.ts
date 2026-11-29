@@ -145,7 +145,6 @@ interface JQTreePlugin {
     ): JQuery;
     (behavior: "prependNode", newNodeInfo: NodeData, parentNode?: JQTreeNode): JQTreeNode;
     (behavior: "refresh"): JQuery;
-    (behavior: "refreshHitAreas"): JQuery;
     (behavior: "reload", onFinished?: () => void): JQuery;
     (behavior: "removeFromSelection", node: JQTreeNode): JQuery;
     (behavior: "removeNode", node: JQTreeNode): JQuery;
