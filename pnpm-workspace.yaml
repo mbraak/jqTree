@@ -11,3 +11,5 @@ peerDependencyRules:
 overrides:
   "@istanbuljs/load-nyc-config>js-yaml": ^4.1.0
   "babel-plugin-istanbul>test-exclude": ^8.0.0
+  "test-exclude>glob": ^14.0.2
+  "test-exclude>minimatch": ^11.0.1
