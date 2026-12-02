@@ -21,6 +21,8 @@ collections:
             - general/changelog.md
             - options/index.md
             - options/animationspeed.md
+            - options/arialabel.md
+            - options/arialabelledby.md
             - options/autoescape.md
             - options/autoopen.md
             - options/buttonleft.md
@@ -30,15 +32,18 @@ collections:
             - options/data-url.md
             - options/draganddrop.md
             - options/keyboardsupport.md
+            - options/multiselect.md
             - options/oncanmove.md
             - options/oncanmoveto.md
             - options/oncanselectnode.md
             - options/oncreateli.md
             - options/ondragmove.md
             - options/ondragstop.md
+            - options/ongetstatefromstorage.md
             - options/onismovehandle.md
             - options/onloadfailed.md
             - options/onloading.md
+            - options/onsetstatefromstorage.md
             - options/openedicon.md
             - options/openfolderdelay.md
             - options/rtl.md
@@ -82,6 +87,7 @@ collections:
             - functions/tojson.md
             - functions/updatenode.md
             - events/index.md
+            - events/tree-activate.md
             - events/tree-click.md
             - events/tree-close.md
             - events/tree-contextmenu.md
@@ -108,6 +114,10 @@ collections:
             - node/getprevioussibling.md
             - node/getpreviousvisiblenode.md
             - node/parent.md
+            - styling/index.md
+            - styling/colors.md
+            - styling/tree-lines.md
+            - styling/size.md
     examples:
         output: true
 
@@ -122,5 +132,9 @@ jqtree_version: 2.0.2
 
 # Build settings
 markdown: kramdown
+kramdown:
+    # The entries are all on one page. Automatic ids for their headings, like
+    # "Styling" in the changelog, would clash with the names of the entries.
+    auto_ids: false
 permalink: pretty
 exclude: ["node_modules"]

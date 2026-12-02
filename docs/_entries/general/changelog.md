@@ -5,10 +5,53 @@ name: changelog
 
 #### Development
 
-- The options `closedIcon` and `openedIcon` render a string as html instead of as text.
+##### Changes that may break existing code
+
+- The toggler is a `span` instead of an `a`. Update CSS that selects `a.jqtree-toggler`. The toggler is also moved half a pixel with `translate`, to center it above the tree line. CSS that sets `translate` or `transform` on `.jqtree-toggler` may need to take this into account.
+- The options `closedIcon` and `openedIcon` render a string as html instead of as text. Escape a string that contains untrusted input.
+- The children of a closed folder are rendered when the folder is opened, instead of when the tree is rendered. `onCreateLi` is called for a node when it is rendered.
+- The rows and the toggler are at least 24px high, and the toggler is at least 24px wide: the Web Content Accessibility Guidelines 2.5.8 minimum for click targets. This makes the tree taller. The toggler no longer has a margin: the space around its icon separates it from the title. The width of the toggler, the indentation and the tree lines follow the `--jqtree-toggler-size` custom property. See [Size](#styling-size).
+
+##### API changes
+
+- The methods `openNode`, `closeNode` and `toggle` update the DOM a moment after they return, also without animation. `node.is_open` changes immediately. Use the `onFinished` callback of `openNode`, or the `tree.open` and `tree.close` events, to run code after the DOM is updated.
+- The type definition of `setOption` only accepts the options that can be changed after the tree is created. The other options throw an error.
+- `selectNode(null)` deselects all selected nodes. Before, it deselected only the first one when several nodes were selected.
+
+##### New features
+
+- Add the option [multiSelect](#options-multiselect). It lets the user select multiple nodes: a click adds a node to the selection or removes it, and **Space** does the same for the focused node.
+- Add the event [tree.activate](#event-tree-activate). It is triggered when the user presses **Enter** on the selected or focused node. Use it for what clicking a link would do, like opening the edit page of the node.
+
+##### Improvements
+
 - Make rendering faster by using templates.
-- The children of a closed folder are rendered when the folder is opened, instead of when the tree is rendered.
 - The method `setState` saves the state to storage when `saveState` is enabled.
+- Add `onCanMoveTo` to the type definition, and fix the type of `onLoadFailed`.
+- The requests for `dataUrl` send an `Accept: application/json` header instead of `Content-Type: application/json`, so a request to another origin no longer needs a preflight request.
+
+##### Accessibility
+
+- The `li` of a node is the treeitem and gets the focus, instead of the title.
+- Add the options [ariaLabel](#options-arialabel) and [ariaLabelledBy](#options-arialabelledby). They give the tree an accessible name that screen readers announce: `ariaLabel` sets the name as text, `ariaLabelledBy` takes the id of an element on the page, like a heading.
+- Improve screen reader support. The tree can be reached with the tab key when no node is selected, the toggler is hidden from screen readers, and a folder has `aria-busy` while its children load.
+- The keys **Home** and **End** select the first and the last visible node.
+- The focus stays on the focused node when the tree is rendered again, for example by `loadData`, `updateNode` or a drop.
+- When the user prefers reduced motion, folders open and close without animation, unless `animationSpeed` is set.
+
+##### Styling
+
+- Show vertical lines from a folder to its children. Set `--jqtree-line-color` to `transparent` to hide them. See [Tree lines](#styling-tree-lines).
+- The colors in `jqtree.css` are CSS custom properties, such as `--jqtree-title-color`, so you can change them or add a dark theme. See [Colors](#styling-colors).
+- The default `closedIcon` and `openedIcon` are svg triangles instead of the characters &#x25ba; and &#x25bc;.
+
+##### Bug fixes
+
+- A relative `dataUrl`, such as `api/nodes.json`, is resolved against the page instead of the root of the site.
+- When loading the children of a folder fails, the tree no longer requests them again and again. Opening the folder again retries.
+- `openNode` on an empty folder also opens its closed parents.
+- When several nodes are selected and a click or `selectNode` selects one node, `tree.deselect` is triggered for the nodes that lose the selection.
+- Changing `dragAndDrop`, `slide`, `keyboardSupport` or `tabIndex` with `setOption` takes full effect.
 
 #### 2.0.2 (september 14 2026)
 
@@ -39,7 +82,7 @@ name: changelog
 - Issue #985. Use CSS animations instead of jQuery animations.
 - Issue #986. Reduce the bundle size by about 18% by mangling private properties.
 - Issue #953. Do not explicitly parse the server response as JSON. That is already handled by jquery.ajax.
-- Issue #995. Remove the undocumented replaceHitAareas function from the public API.
+- Issue #995. Remove the undocumented refreshHitAreas function from the public API.
 
 #### 1.8.11 (january 24 2026)
 
