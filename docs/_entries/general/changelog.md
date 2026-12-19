@@ -3,7 +3,7 @@ title: Changelog
 name: changelog
 ---
 
-#### 2.1.1 (not released yet)
+#### 2.1.1 (december 19 2026)
 
 ##### Type definitions
 
