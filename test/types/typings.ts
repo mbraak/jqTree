@@ -152,3 +152,102 @@ $tree.tree("noSuchMethod");
 
 // A method call returns the jQuery object, so calls can be chained.
 $tree.tree("reload").addClass("loaded");
+
+// ---- Node methods ----------------------------------------------------------
+
+if (node) {
+    expectType<Equal<ReturnType<typeof node.getLevel>, number>>();
+    expectType<Equal<ReturnType<typeof node.isFolder>, boolean>>();
+    expectType<Equal<ReturnType<typeof node.getNextNode>, JQTreeNode | null>>();
+    expectType<Equal<ReturnType<typeof node.getData>, JQTreeNodeRecord[]>>();
+
+    node.getNextNode(false);
+    node.getData(true);
+    node.isParentOf(node);
+
+    // @ts-expect-error unknown method
+    node.noSuchMethod();
+}
+
+// ---- Events ----------------------------------------------------------------
+
+$tree.on("tree.click", (event) => {
+    expectType<Equal<typeof event.node, JQTreeNode>>();
+    expectType<Equal<typeof event.click_event, MouseEvent>>();
+    event.preventDefault();
+});
+
+$tree.on("tree.contextmenu", (event) => {
+    expectType<Equal<typeof event.click_event.pageX, number>>();
+});
+
+$tree.on("tree.select", (event) => {
+    if (event.node) {
+        expectType<Equal<typeof event.deselected_node, JQTreeNode | null>>();
+    } else {
+        // deselected
+        expectType<Equal<typeof event.previous_node, JQTreeNode>>();
+    }
+});
+
+$tree.on("tree.move", (event) => {
+    const { move_info: moveInfo } = event;
+    expectType<Equal<typeof moveInfo.position, JQTreePosition>>();
+    expectType<Equal<typeof moveInfo.previous_parent, JQTreeNode | null>>();
+    event.preventDefault();
+    moveInfo.do_move();
+});
+
+$tree.on("tree.loading_data", (event) => {
+    expectType<Equal<typeof event.isLoading, boolean>>();
+    expectType<Equal<typeof event.node, JQTreeNode | null>>();
+    expectType<Equal<typeof event.$el, JQuery>>();
+});
+
+$tree.on("tree.load_data", (event) => {
+    expectType<Equal<typeof event.tree_data, JQTreeNodeData[] | undefined>>();
+});
+
+$tree.on("tree.load_failed", (event) => {
+    expectType<Equal<typeof event.response, Response | undefined>>();
+});
+
+$tree.on("tree.open", (event) => {
+    // tree.open has no move_info
+    expectType<
+        Equal<"move_info" extends keyof typeof event ? true : false, false>
+    >();
+});
+
+// A namespaced event gets a plain jQuery event: @types/jquery takes the part
+// before the first dot, "tree", as the event type. Cast it to JQTreeEvent.
+$tree.on("tree.open.myPlugin", (event) => {
+    const { node } = event as JQTreeEvent<"tree.open">;
+    expectType<Equal<typeof node, JQTreeNode>>();
+});
+
+// One handler for several events gets a plain jQuery event.
+$tree.on("tree.open tree.close", (event) => {
+    expectType<
+        Equal<
+            typeof event,
+            JQuery.TriggeredEvent<
+                HTMLElement,
+                undefined,
+                HTMLElement,
+                HTMLElement
+            >
+        >
+    >();
+});
+
+// Other jQuery events are unchanged.
+$tree.on("click", (event) => {
+    expectType<Equal<typeof event.pageX, number>>();
+});
+
+// For a handler that is declared on its own.
+const onMove = (event: JQTreeEvent<"tree.move">) => {
+    event.move_info.do_move();
+};
+$tree.on("tree.move", onMove);
