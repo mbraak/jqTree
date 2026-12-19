@@ -3,6 +3,21 @@ title: Changelog
 name: changelog
 ---
 
+#### 2.1.1 (not released yet)
+
+##### Type definitions
+
+- Fix the types that referred to `Node`, `NodeData` and `NodeId`, which do not exist in the type definition. The parameter of a `dataUrl` function was the DOM `Node` instead of a `JQTreeNode`, and node data and node ids were typed as `any`.
+- The `position` of `onCanMoveTo` and `moveNode` has the type `JQTreePosition`: `"after"`, `"before"` or `"inside"`.
+- The `node` of `onLoading` can be `undefined`, while the whole tree loads.
+- Add the methods of a node, such as `getLevel`, `isFolder` and `getNextSibling`, to `JQTreeNode`.
+- Add types for the events. In `$tree.on("tree.move", (event) => ...)` the event has `move_info`. Use `JQTreeEvent<"tree.move">` for a handler that is declared on its own.
+- The type definition is checked by a type test.
+
+##### Documentation
+
+- [dataUrl](#options-data-url): remove the jQuery ajax options. Since version 2.0.0, `dataUrl` can't be an object, and a function can't return one. Describe the request that jqTree makes, and how to send headers.
+
 #### 2.1.0 (december 19 2026)
 
 ##### Changes that may break existing code
@@ -70,6 +85,7 @@ name: changelog
     - Almost everything should work the same.
     - Changed: the `onLoadFailed` callback now has `Response` as parameter.
     - Changed: types are prefixed with `JQTree`. E.g. `JQTreeNode`.
+    - Changed: the data is loaded with `fetch` instead of `jQuery.ajax`. `dataUrl` can't be an object with jQuery ajax options anymore. (Added to the changelog in 2.1.1.)
 
 #### 1.9.1 (september 5 2026)
 
