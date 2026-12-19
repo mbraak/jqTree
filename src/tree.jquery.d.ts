@@ -43,9 +43,9 @@ interface JQTreeOptions {
     autoOpen?: boolean | number | string;
     buttonLeft?: boolean;
     closedIcon?: HTMLElement | JQuery | string;
-    data?: NodeData[];
+    data?: JQTreeNodeData[];
     dataFilter?: (data: JQTreeNodeData[]) => JQTreeNodeData[];
-    dataUrl?: ((node?: Node) => string) | string;
+    dataUrl?: ((node?: JQTreeNode) => string) | string;
     dragAndDrop?: boolean;
     keyboardSupport?: boolean;
     multiSelect?: boolean;
@@ -54,7 +54,7 @@ interface JQTreeOptions {
     onCanMoveTo?: (
         movedNode: JQTreeNode,
         targetNode: JQTreeNode,
-        position: string,
+        position: JQTreePosition,
     ) => boolean;
     onCanSelectNode?: (node: JQTreeNode) => boolean;
     onCreateLi?: (node: JQTreeNode, el: JQuery, isSelected: boolean) => void;
@@ -63,7 +63,11 @@ interface JQTreeOptions {
     onGetStateFromStorage?: () => string;
     onIsMoveHandle?: (el: JQuery) => boolean;
     onLoadFailed?: (params: { error?: unknown; response?: Response }) => void;
-    onLoading?: (isLoading: boolean, node: JQTreeNode, $el: JQuery) => void;
+    onLoading?: (
+        isLoading: boolean,
+        node: JQTreeNode | undefined,
+        $el: JQuery,
+    ) => void;
     onSetStateFromStorage?: (data: string) => void;
     openedIcon?: HTMLElement | JQuery | string;
     openFolderDelay?: false | number;
@@ -81,21 +85,21 @@ interface JQTreePlugin {
     (options?: JQTreeOptions): JQuery;
     (
         behavior: "addNodeAfter",
-        newNodeInfo: NodeData,
+        newNodeInfo: JQTreeNodeData,
         existingNode: JQTreeNode,
     ): JQTreeNode | null;
     (
         behavior: "addNodeBefore",
-        newNodeInfo: NodeData,
+        newNodeInfo: JQTreeNodeData,
         existingNode: JQTreeNode,
     ): JQTreeNode | null;
     (
         behavior: "addParentNode",
-        newNodeInfo: NodeData,
+        newNodeInfo: JQTreeNodeData,
         existingNode: JQTreeNode,
     ): JQTreeNode | null;
     (behavior: "addToSelection", node: JQTreeNode, mustSetFocus?: boolean): JQuery;
-    (behavior: "appendNode", newNodeInfo: NodeData, parentNode?: JQTreeNode): JQTreeNode;
+    (behavior: "appendNode", newNodeInfo: JQTreeNodeData, parentNode?: JQTreeNode): JQTreeNode;
     (behavior: "closeNode", node: JQTreeNode, slide?: boolean): JQuery;
     (behavior: "destroy"): void;
     (
@@ -103,7 +107,7 @@ interface JQTreePlugin {
         callback: (node: JQTreeNode) => boolean,
     ): JQTreeNode | null;
     (behavior: "getNodeByHtmlElement", element: Element | JQuery): JQTreeNode | null;
-    (behavior: "getNodeById", id: NodeId): JQTreeNode | null;
+    (behavior: "getNodeById", id: JQTreeNodeId): JQTreeNode | null;
     (behavior: "getNodeByName", name: string): JQTreeNode | null;
     (behavior: "getNodeByNameMustExist", name: string): JQTreeNode;
     (behavior: "getNodesByProperty", key: string, value: unknown): JQTreeNode[];
@@ -115,7 +119,7 @@ interface JQTreePlugin {
     (behavior: "getVersion"): string;
     (behavior: "isDragging"): boolean;
     (behavior: "isNodeSelected", node: JQTreeNode): boolean;
-    (behavior: "loadData", data: NodeData[], parentNode?: JQTreeNode): JQuery;
+    (behavior: "loadData", data: JQTreeNodeData[], parentNode?: JQTreeNode): JQuery;
     (
         behavior: "loadDataFromUrl",
         param1?: JQTreeNode | null | string,
@@ -127,7 +131,7 @@ interface JQTreePlugin {
         behavior: "moveNode",
         node: JQTreeNode,
         targetNode: JQTreeNode,
-        position: "after" | "before" | "inside",
+        position: JQTreePosition,
     ): JQuery;
     (behavior: "moveUp"): JQuery;
     (behavior: "openNode", node: JQTreeNode): JQuery;
@@ -143,7 +147,7 @@ interface JQTreePlugin {
         slide: boolean,
         onFinished?: (node: JQTreeNode) => void,
     ): JQuery;
-    (behavior: "prependNode", newNodeInfo: NodeData, parentNode?: JQTreeNode): JQTreeNode;
+    (behavior: "prependNode", newNodeInfo: JQTreeNodeData, parentNode?: JQTreeNode): JQTreeNode;
     (behavior: "refresh"): JQuery;
     (behavior: "reload", onFinished?: () => void): JQuery;
     (behavior: "removeFromSelection", node: JQTreeNode): JQuery;
@@ -158,8 +162,10 @@ interface JQTreePlugin {
     (behavior: "setState", options: Record<string, unknown>): JQuery;
     (behavior: "toggle", node: JQTreeNode, slideParam?: boolean): JQuery;
     (behavior: "toJson"): string;
-    (behavior: "updateNode", node: JQTreeNode, data: NodeData): JQuery;
+    (behavior: "updateNode", node: JQTreeNode, data: JQTreeNodeData): JQuery;
 }
+
+type JQTreePosition = "after" | "before" | "inside";
 
 interface JQTreeSavedState {
     open_nodes: JQTreeNodeId[];
