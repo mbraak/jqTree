@@ -1,5 +1,5 @@
 /*
-JqTree 2.0.2
+JqTree 2.1.0
 
 Copyright 2026 Marco Braak
 
@@ -4522,7 +4522,7 @@ var jqtree = (function (exports) {
     return !event.isDefaultPrevented();
   };
 
-  const version = "2.0.2";
+  const version = "2.1.0";
 
   const NODE_PARAM_IS_EMPTY = "Node parameter is empty";
   const PARAM_IS_EMPTY = "Parameter is empty: ";

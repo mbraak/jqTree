@@ -3,7 +3,7 @@ title: Changelog
 name: changelog
 ---
 
-#### Development
+#### 2.1.0 (december 19 2026)
 
 ##### Changes that may break existing code
 
