@@ -19,6 +19,8 @@ The project is hosted on [github](https://github.com/mbraak/jqTree).
 
 ## Examples
 
+[jqtree-example](https://mbraak.github.io/jqtree-example/) shows how to use jqTree from a bundler (Vite) and TypeScript. The source is on [github](https://github.com/mbraak/jqtree-example).
+
 Example with ajax data:
 
 ```html
