@@ -126,6 +126,16 @@ export default [
         },
     },
     {
+        // Type tests for the typings: they are only type-checked, so they
+        // declare values and parameters just to look at their types.
+        files: ["test/types/**/*.ts"],
+        rules: {
+            "@typescript-eslint/no-unnecessary-type-parameters": "off",
+            "@typescript-eslint/no-unused-vars": "off",
+            "no-useless-assignment": "off",
+        },
+    },
+    {
         files: ["playwright/**/*.ts"],
         ...playwrightPlugin.configs["flat/recommended"],
     },

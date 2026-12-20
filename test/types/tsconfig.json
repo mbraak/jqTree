@@ -1,0 +1,15 @@
+{
+    // Checks the published typings, src/tree.jquery.d.ts, the way a user of
+    // the package sees them. The main tsconfig has skipLibCheck, which skips
+    // .d.ts files, so an error in the typings would go unnoticed there.
+    "compilerOptions": {
+        "lib": ["ES2022", "DOM"],
+        "noEmit": true,
+        "noUnusedLocals": false,
+        "skipLibCheck": false,
+        "strict": true,
+        "target": "ES2022",
+        "types": ["jquery"]
+    },
+    "files": ["../../src/tree.jquery.d.ts", "typings.ts"]
+}

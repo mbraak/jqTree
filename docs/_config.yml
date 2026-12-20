@@ -128,7 +128,7 @@ defaults:
       values:
           layout: "example"
 
-jqtree_version: 2.1.0
+jqtree_version: 2.1.1
 
 # Build settings
 markdown: kramdown

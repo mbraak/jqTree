@@ -11,6 +11,8 @@ export default defineConfig({
     },
     test: {
         coverage: {
+            // test/types is only type-checked, see test/types/tsconfig.json
+            exclude: ["test/types/**"],
             include: ["src/**", "test/**"],
             provider: "istanbul",
             reporter: ["json"],
