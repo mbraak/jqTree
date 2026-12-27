@@ -253,7 +253,10 @@ importers:
         version: 5.12.2(@testing-library/dom@10.4.2)(eslint@10.17.0(supports-color@7.2.0))
       eslint-plugin-jest-extended:
         specifier: github:mbraak/eslint-plugin-jest-extended#modernize
-        version: https://codeload.github.com/mbraak/eslint-plugin-jest-extended/tar.gz/0375b450c9a878b2adfe386311f790a99327e62f(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
+        version: https://codeload.github.com/mbraak/eslint-plugin-jest-extended/tar.gz/660e419d516429613226b33b36cd3280984a8857(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
+      eslint-plugin-no-unsanitized:
+        specifier: ^4.1.5
+        version: 4.1.5(eslint@10.17.0(supports-color@7.2.0))
       eslint-plugin-perfectionist:
         specifier: ^5.14.0
         version: 5.14.0(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
@@ -2226,12 +2229,17 @@ packages:
       '@testing-library/dom':
         optional: true
 
-  eslint-plugin-jest-extended@https://codeload.github.com/mbraak/eslint-plugin-jest-extended/tar.gz/0375b450c9a878b2adfe386311f790a99327e62f:
-    resolution: {gitHosted: true, integrity: sha512-bYTxsF4NIuY7bGFz0hqsiyRDnoPfKx20y6OzSE7aIb44DhrtbEDhH6u7B/zLpIbu2WnTgjANZUdddGkZFZhgyg==, tarball: https://codeload.github.com/mbraak/eslint-plugin-jest-extended/tar.gz/0375b450c9a878b2adfe386311f790a99327e62f}
+  eslint-plugin-jest-extended@https://codeload.github.com/mbraak/eslint-plugin-jest-extended/tar.gz/660e419d516429613226b33b36cd3280984a8857:
+    resolution: {gitHosted: true, integrity: sha512-E4uRw+kpivWbmGx7g+5g0pxpiSqj4MOVsfI40uqbljl5AN6uJPObeG+2/ZRA6pTFFDwvO/Zr8/6ya7Cz6QaQrg==, tarball: https://codeload.github.com/mbraak/eslint-plugin-jest-extended/tar.gz/660e419d516429613226b33b36cd3280984a8857}
     version: 3.0.1
     engines: {node: '>=24.0.0'}
     peerDependencies:
       eslint: ^10.0.0
+
+  eslint-plugin-no-unsanitized@4.1.5:
+    resolution: {integrity: sha512-MSB4hXPVFQrI8weqzs6gzl7reP2k/qSjtCoL2vUMSDejIIq9YL1ZKvq5/ORBXab/PvfBBrWO2jWviYpL+4Ghfg==}
+    peerDependencies:
+      eslint: ^9 || ^10
 
   eslint-plugin-perfectionist@5.14.0:
     resolution: {integrity: sha512-z8mINHD3a4lMwtCuBJ5d5oZjfKwFjWF1gVKXxnUr04beCFwFYQP4TWd+182Mnk038n5Wc+LtSuvQMpbnPvdVSg==}
@@ -5232,7 +5240,7 @@ snapshots:
     optionalDependencies:
       '@testing-library/dom': 10.4.2
 
-  eslint-plugin-jest-extended@https://codeload.github.com/mbraak/eslint-plugin-jest-extended/tar.gz/0375b450c9a878b2adfe386311f790a99327e62f(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3):
+  eslint-plugin-jest-extended@https://codeload.github.com/mbraak/eslint-plugin-jest-extended/tar.gz/660e419d516429613226b33b36cd3280984a8857(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3):
     dependencies:
       '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
       eslint: 10.17.0(supports-color@7.2.0)
@@ -5241,6 +5249,10 @@ snapshots:
       - supports-color
       - tsrs
       - typescript
+
+  eslint-plugin-no-unsanitized@4.1.5(eslint@10.17.0(supports-color@7.2.0)):
+    dependencies:
+      eslint: 10.17.0(supports-color@7.2.0)
 
   eslint-plugin-perfectionist@5.14.0(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3):
     dependencies:
