@@ -1,23 +1,28 @@
 import cspellESLintPluginRecommended from "@cspell/eslint-plugin/recommended";
 import eslint from "@eslint/js";
+import { defineConfig } from "eslint/config";
 import tseslint from "typescript-eslint";
 import importPlugin from "eslint-plugin-import-x";
 import jestDomPlugin from "eslint-plugin-jest-dom";
 import jestExtendedPlugin from "eslint-plugin-jest-extended";
+import packageJsonPlugin from "eslint-plugin-package-json";
 import perfectionistPlugin from "eslint-plugin-perfectionist";
 import playwrightPlugin from "eslint-plugin-playwright";
 import testingLibraryPlugin from "eslint-plugin-testing-library";
 import vitestPlugin from "@vitest/eslint-plugin";
 
-export default [
-    eslint.configs.recommended,
-    ...tseslint.configs.strictTypeChecked,
-    ...tseslint.configs.stylisticTypeChecked,
-    importPlugin.flatConfigs.recommended,
-    importPlugin.flatConfigs.typescript,
-    perfectionistPlugin.configs["recommended-natural"],
-    cspellESLintPluginRecommended,
+export default defineConfig([
     {
+        files: ["**/*.{js,mjs,ts}"],
+        extends: [
+            eslint.configs.recommended,
+            tseslint.configs.strictTypeChecked,
+            tseslint.configs.stylisticTypeChecked,
+            importPlugin.flatConfigs.recommended,
+            importPlugin.flatConfigs.typescript,
+            perfectionistPlugin.configs["recommended-natural"],
+            cspellESLintPluginRecommended,
+        ],
         languageOptions: {
             parserOptions: {
                 projectService: true,
@@ -139,4 +144,23 @@ export default [
         files: ["playwright/**/*.ts"],
         ...playwrightPlugin.configs["flat/recommended"],
     },
-];
+    {
+        files: ["package.json"],
+        extends: [packageJsonPlugin.configs.recommended],
+        rules: {
+            // npm pack can leave out the main bundle when it's only listed as
+            // "main"
+            "package-json/no-redundant-files": "off",
+            // Adding "exports" blocks imports of other files, like jqtree.css
+            "package-json/require-exports": "off",
+            // The root has a plain script and lib has ES modules, so one type
+            // doesn't fit both
+            "package-json/require-type": "off",
+            // Only sort the dependencies; the scripts have their own order
+            "package-json/sort-collections": [
+                "error",
+                ["dependencies", "devDependencies", "peerDependencies"],
+            ],
+        },
+    },
+]);
