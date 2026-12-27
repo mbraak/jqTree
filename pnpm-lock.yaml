@@ -317,9 +317,6 @@ importers:
       rollup-plugin-serve:
         specifier: ^3.0.2
         version: 3.0.2
-      rollup-plugin-tsconfig-paths:
-        specifier: ^1.5.2
-        version: 1.5.2(rollup@5.0.1)(typescript@6.0.3)
       tslib:
         specifier: ^2.9.1
         version: 2.9.1
@@ -3094,11 +3091,6 @@ packages:
   rollup-plugin-serve@3.0.2:
     resolution: {integrity: sha512-QLaJ7zekfouHYukLtkDuQkA1w4Yy9FTHMbJEwF2bZk0UKbC03zgZ1KnwdW26IvvVx5cxkWJ0caXD7IJ9MuZkeg==}
 
-  rollup-plugin-tsconfig-paths@1.5.2:
-    resolution: {integrity: sha512-tyS7u2Md0eXKwbDfTuDDa1izciwqhOZsHzX7zYc5gKC1L7q5ozdSt+q1jjtD1dDqWyjrt8lZoiLtOQGhMHh1OQ==}
-    peerDependencies:
-      rollup: ^2 || ^3 || ^4
-
   rollup@5.0.1:
     resolution: {integrity: sha512-lGYfAdrACNO4jwELa69XnLTbDzXCVcKLq0Of00MBuKpVMkJTMLGM+qOOa6eC/MTg5XdyrCQLPY1x8kNeNj3jTw==}
     engines: {node: '>=22.22.0', npm: '>=10.9.3'}
@@ -3287,11 +3279,6 @@ packages:
     peerDependencies:
       eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
       typescript: '>=4.8.4 <6.1.0'
-
-  typescript-paths@1.5.2:
-    resolution: {integrity: sha512-s5iiRIWOSw80dBgPACm0asPQZHHQcbPz69f26eRq01dStusuD11idZ0NDcAbkj6WuUGcRwJediPOsrArIS92eg==}
-    peerDependencies:
-      typescript: ^4.7.2 || ^5 || ^6
 
   typescript@6.0.3:
     resolution: {integrity: sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==}
@@ -6190,13 +6177,6 @@ snapshots:
       mime: 4.1.2
       opener: 1.5.2
 
-  rollup-plugin-tsconfig-paths@1.5.2(rollup@5.0.1)(typescript@6.0.3):
-    dependencies:
-      rollup: 5.0.1
-      typescript-paths: 1.5.2(typescript@6.0.3)
-    transitivePeerDependencies:
-      - typescript
-
   rollup@5.0.1:
     optionalDependencies:
       '@rollup/rollup-android-arm-eabi': 5.0.1
@@ -6391,10 +6371,6 @@ snapshots:
       - '@typescript/native'
       - supports-color
       - tsrs
-
-  typescript-paths@1.5.2(typescript@6.0.3):
-    dependencies:
-      typescript: 6.0.3
 
   typescript@6.0.3: {}
 

@@ -96,6 +96,23 @@ export default defineConfig([
         ...noUnsanitizedPlugin.configs.recommended,
     },
     {
+        files: ["src/**/*.ts"],
+        rules: {
+            // Rollup doesn't know the "app/..." alias; it's only for the tests
+            "no-restricted-imports": [
+                "error",
+                {
+                    patterns: [
+                        {
+                            message: "Use a relative import in src.",
+                            regex: "^app/",
+                        },
+                    ],
+                },
+            ],
+        },
+    },
+    {
         files: ["test/**/*.ts"],
         ...vitestPlugin.configs.all,
     },
