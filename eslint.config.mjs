@@ -5,7 +5,11 @@ import tseslint from "typescript-eslint";
 import importPlugin from "eslint-plugin-import-x";
 import jestDomPlugin from "eslint-plugin-jest-dom";
 import jestExtendedPlugin from "eslint-plugin-jest-extended";
+<<<<<<< HEAD
 import packageJsonPlugin from "eslint-plugin-package-json";
+=======
+import noUnsanitizedPlugin from "eslint-plugin-no-unsanitized";
+>>>>>>> dev
 import perfectionistPlugin from "eslint-plugin-perfectionist";
 import playwrightPlugin from "eslint-plugin-playwright";
 import testingLibraryPlugin from "eslint-plugin-testing-library";
@@ -84,6 +88,10 @@ export default defineConfig([
                 },
             ],
         },
+    },
+    {
+        files: ["src/**/*.ts"],
+        ...noUnsanitizedPlugin.configs.recommended,
     },
     {
         files: ["test/**/*.ts"],

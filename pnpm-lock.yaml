@@ -254,6 +254,9 @@ importers:
       eslint-plugin-jest-extended:
         specifier: github:mbraak/eslint-plugin-jest-extended#modernize
         version: https://codeload.github.com/mbraak/eslint-plugin-jest-extended/tar.gz/660e419d516429613226b33b36cd3280984a8857(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
+      eslint-plugin-no-unsanitized:
+        specifier: ^4.1.5
+        version: 4.1.5(eslint@10.17.0(supports-color@7.2.0))
       eslint-plugin-package-json:
         specifier: ^1.15.2
         version: 1.15.2(@eslint/json@2.1.2)(eslint@10.17.0(supports-color@7.2.0))
@@ -2275,6 +2278,11 @@ packages:
     engines: {node: '>=24.0.0'}
     peerDependencies:
       eslint: ^10.0.0
+
+  eslint-plugin-no-unsanitized@4.1.5:
+    resolution: {integrity: sha512-MSB4hXPVFQrI8weqzs6gzl7reP2k/qSjtCoL2vUMSDejIIq9YL1ZKvq5/ORBXab/PvfBBrWO2jWviYpL+4Ghfg==}
+    peerDependencies:
+      eslint: ^9 || ^10
 
   eslint-plugin-package-json@1.15.2:
     resolution: {integrity: sha512-5B+ijxhFw4ojtKZwalRfSMjPygyEQbUfi/nvNuNKG7VD8eDgU8e0jlwMrCBx1+CAxzHT+erJdEmgTXEDJAFYag==}
@@ -5383,6 +5391,10 @@ snapshots:
       - supports-color
       - tsrs
       - typescript
+
+  eslint-plugin-no-unsanitized@4.1.5(eslint@10.17.0(supports-color@7.2.0)):
+    dependencies:
+      eslint: 10.17.0(supports-color@7.2.0)
 
   eslint-plugin-package-json@1.15.2(@eslint/json@2.1.2)(eslint@10.17.0(supports-color@7.2.0)):
     dependencies:
