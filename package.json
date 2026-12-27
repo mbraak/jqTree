@@ -31,7 +31,7 @@
         "test": "pnpm vitest && pnpm playwright"
     },
     "dependencies": {
-        "tree-element": "^0.4.1"
+        "tree-element": "^0.4.2"
     },
     "peerDependencies": {
         "jquery": ">= 3"
@@ -54,7 +54,7 @@
         "@types/jquery": "^4.0.1",
         "@types/node": "^26.6.12",
         "@vitest/coverage-istanbul": "^5.1.2",
-        "@vitest/eslint-plugin": "^1.6.28",
+        "@vitest/eslint-plugin": "^1.6.29",
         "axe-core": "^4.14.1",
         "babel-plugin-istanbul": "^8.0.0",
         "eslint": "^10.17.0",
