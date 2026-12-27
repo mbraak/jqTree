@@ -3,7 +3,6 @@ import jsonfile from "jsonfile";
 import template from "lodash/template.js";
 import { babel } from "@rollup/plugin-babel";
 import resolve from "@rollup/plugin-node-resolve";
-import tsConfigPaths from "rollup-plugin-tsconfig-paths";
 import serve from "rollup-plugin-serve";
 import terser from "@rollup/plugin-terser";
 
@@ -50,7 +49,7 @@ const babelPlugin = babel({
     extensions: [".ts"],
 });
 
-const plugins = [tsConfigPaths(), resolvePlugin, babelPlugin];
+const plugins = [resolvePlugin, babelPlugin];
 
 if (!debugBuild) {
     const terserPlugin = terser({
