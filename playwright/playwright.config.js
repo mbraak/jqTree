@@ -2,6 +2,7 @@
 import { devices } from "@playwright/test";
 
 const config = {
+    globalSetup: "./globalSetup.ts",
     projects: [
         {
             name: "Chromium",
