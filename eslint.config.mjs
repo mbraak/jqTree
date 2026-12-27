@@ -2,6 +2,7 @@ import cspellESLintPluginRecommended from "@cspell/eslint-plugin/recommended";
 import eslint from "@eslint/js";
 import { defineConfig } from "eslint/config";
 import tseslint from "typescript-eslint";
+import compatPlugin from "eslint-plugin-compat";
 import importPlugin from "eslint-plugin-import-x";
 import jestDomPlugin from "eslint-plugin-jest-dom";
 import jestExtendedPlugin from "eslint-plugin-jest-extended";
@@ -85,6 +86,10 @@ export default defineConfig([
                 },
             ],
         },
+    },
+    {
+        files: ["src/**/*.ts"],
+        ...compatPlugin.configs["flat/recommended"],
     },
     {
         files: ["src/**/*.ts"],
