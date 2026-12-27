@@ -1,4 +1,5 @@
 .nyc_output/
+coverage-build/
 .tool-versions
 .DS_Store
 .vscode/

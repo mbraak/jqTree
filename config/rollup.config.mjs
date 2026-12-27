@@ -24,6 +24,20 @@ const debugBuild = Boolean(process.env.DEBUG_BUILD);
 const devServer = Boolean(process.env.SERVE);
 const includeCoverage = Boolean(process.env.COVERAGE);
 
+// The coverage build has its own directory, so it doesn't overwrite the bundle
+// that is checked in.
+const coverageDirectory = "coverage-build";
+
+const getOutputFile = () => {
+    if (debugBuild) {
+        return "tree.jquery.debug.js";
+    }
+
+    return includeCoverage
+        ? `${coverageDirectory}/tree.jquery.js`
+        : "tree.jquery.js";
+};
+
 const resolvePlugin = resolve({ extensions: [".ts"] });
 
 const babelConfigFile = includeCoverage
@@ -54,7 +68,13 @@ if (!debugBuild) {
 
 if (devServer) {
     const servePlugin = serve({
-        contentBase: ["./devserver", "./docs/static", "./"],
+        // The first directory that has the file is used
+        contentBase: [
+            ...(includeCoverage ? [`./${coverageDirectory}`] : []),
+            "./devserver",
+            "./docs/static",
+            "./",
+        ],
         port: 8080,
     });
     plugins.push(servePlugin);
@@ -64,7 +84,7 @@ export default {
     input: "src/tree.jquery.ts",
     output: {
         banner: getBanner(),
-        file: debugBuild ? "tree.jquery.debug.js" : "tree.jquery.js",
+        file: getOutputFile(),
         format: "iife",
         globals: {
             jquery: "jQuery",
