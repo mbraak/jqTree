@@ -2,6 +2,7 @@
 import { devices } from "@playwright/test";
 
 const config = {
+    globalSetup: "./globalSetup.ts",
     projects: [
         {
             name: "Chromium",
@@ -10,8 +11,10 @@ const config = {
     ],
     testDir: "./",
     webServer: {
-        command:
-            "COVERAGE=true SERVE=true rollup --config config/rollup.config.mjs",
+        // Only serves the files; run `pnpm build-with-coverage` first. Run
+        // node directly instead of through pnpm, so that Playwright can stop
+        // the server.
+        command: "node config/playwrightServer.mjs",
         cwd: "..",
         port: 8080,
     },
